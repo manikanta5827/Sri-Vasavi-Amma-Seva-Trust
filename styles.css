@@ -201,12 +201,12 @@ body.lang-te .footer-mantra {
 
 .logo-mark {
     color: var(--saffron-deep);
-    width: 42px;
-    height: 42px;
+    width: 52px;
+    height: 52px;
     display: block;
     flex-shrink: 0;
 }
-.logo-mark svg { width: 100%; height: 100%; }
+.logo-mark img { width: 100%; height: 100%; display: block; border-radius: 50%; object-fit: cover; }
 
 .logo-text h1, .logo-text h3 {
     font-family: var(--font-display);
@@ -1317,8 +1317,9 @@ body.lang-te .footer-mantra {
     display: grid;
     grid-template-columns: 1fr 1.1fr;
     gap: 4rem;
-    align-items: start;
+    align-items: center;
 }
+.donate-grid .impact-grid { margin: 0; }
 
 .donate-intro > p {
     font-size: 1.05rem;
@@ -1327,7 +1328,6 @@ body.lang-te .footer-mantra {
     line-height: 1.65;
 }
 
-.donate-contact { display: flex; flex-direction: column; gap: 1rem; }
 .contact-line {
     display: flex;
     align-items: center;
@@ -1368,11 +1368,59 @@ body.lang-te .footer-mantra {
     font-weight: 600;
 }
 
-.donate-cards {
+.donate-pay {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+}
+.donate-pay-col { display: flex; flex-direction: column; gap: 1.5rem; }
+.steps-card {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--leaf);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 2rem;
 }
+.steps-card .bank-card-top i { color: var(--leaf); }
+.steps-list {
+    list-style: none;
+    counter-reset: step;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-evenly;
+    gap: 1rem;
+}
+.steps-list li {
+    counter-increment: step;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 1rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+}
+.steps-list li::before {
+    content: counter(step);
+    flex-shrink: 0;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--leaf);
+    color: var(--ivory);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+.steps-list a { color: var(--saffron-deep); font-weight: 600; }
+.steps-list a:hover { text-decoration: underline; }
 
 .bank-card, .tax-card {
     background: var(--ivory);
@@ -1438,6 +1486,47 @@ body.lang-te .footer-mantra {
     align-items: center;
     gap: 0.6rem;
 }
+.tax-card-wide { margin-top: 1.5rem; }
+.tax-card-wide .tax-rows {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem 1.5rem;
+}
+.tax-card-wide .tax-row {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.4rem;
+    padding: 0 0 0 1.2rem;
+    border-bottom: none;
+    border-left: 1px dashed var(--border);
+}
+.tax-card-wide .tax-row:first-child { border-left: none; padding-left: 0; }
+.tax-card-wide .tax-val { text-align: left; }
+
+@media (max-width: 900px) {
+    .donate-pay { grid-template-columns: 1fr; }
+    .tax-card-wide .tax-rows { grid-template-columns: 1fr 1fr; }
+    .tax-card-wide .tax-row:nth-child(odd) { border-left: none; padding-left: 0; }
+}
+
+@media (max-width: 600px) {
+    .tax-card-wide .tax-rows { grid-template-columns: 1fr; gap: 1rem; }
+    .tax-card-wide .tax-row { border-left: none; padding-left: 0; }
+}
+
+.meta-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--saffron-deep);
+}
+.meta-mail:hover { text-decoration: underline; }
+.meta-mail svg { width: 15px; height: 15px; }
+
 /* ===== Impact & Trust Enhancements ===== */
 .impact-grid {
     display: grid;
@@ -1488,8 +1577,8 @@ body.lang-te .footer-mantra {
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
-    margin-top: 2rem;
-    padding: 1.5rem;
+    margin-top: 1.5rem;
+    padding: 1.5rem 2rem;
     background: rgba(45, 95, 63, 0.05);
     border-radius: var(--radius-md);
     border: 1px dashed var(--leaf-light);
@@ -1890,7 +1979,7 @@ body.lang-te .footer-mantra {
 
     .nav-container { padding: 0.75rem 1rem; }
     .logo { gap: 0.6rem; }
-    .logo-mark { width: 34px; height: 34px; }
+    .logo-mark { width: 42px; height: 42px; }
     .logo-text h1, .logo-text h3 { font-size: 0.95rem; }
     .logo-tag { font-size: 0.55rem; letter-spacing: 0.12em; }
 
