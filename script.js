@@ -90,14 +90,6 @@ document.querySelectorAll('.faq-item').forEach(item => {
     });
 });
 
-// === Pause hero video on tab blur (save resources) ===
-const heroVideo = document.querySelector('.hero-card-main video');
-document.addEventListener('visibilitychange', () => {
-    if (!heroVideo) return;
-    if (document.hidden) heroVideo.pause();
-    else heroVideo.play().catch(() => {});
-});
-
 // === Scroll-triggered fade-in animations ===
 // Use a generous rootMargin so animations fire well before the element enters view.
 // Critical content (donation, pricing, FAQ) is intentionally NOT animated to guarantee
@@ -114,7 +106,6 @@ const observer = new IntersectionObserver((entries) => {
 const animateTargets = [
     '.support-card',
     '.temple-tile',
-    '.recent-item',
     '.programs-list li',
 ];
 
